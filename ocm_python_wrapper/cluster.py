@@ -668,6 +668,7 @@ class ClusterAddOn(Cluster):
                         find_spec("ocm_python_wrapper").submodule_search_locations[0],
                         "manifests/managed-api-service-policy.json",
                     ),
+                    encoding="utf-8",
                 ) as fd:
                     policy_document = fd.read()
                 create_or_update_role_policy(
