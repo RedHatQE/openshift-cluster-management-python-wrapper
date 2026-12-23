@@ -668,7 +668,7 @@ class ClusterAddOn(Cluster):
                         find_spec("ocm_python_wrapper").submodule_search_locations[0],
                         "manifests/managed-api-service-policy.json",
                     ),
-                    "r",
+                    encoding="utf-8",
                 ) as fd:
                     policy_document = fd.read()
                 create_or_update_role_policy(
@@ -814,8 +814,7 @@ class ClusterAddOn(Cluster):
             cluster_condition_value = benedict(cluster_dict, keypath_separator=".").get(condition)
 
             match_all.append(
-                isinstance(condition_value, list)
-                and cluster_condition_value in condition_value
+                (isinstance(condition_value, list) and cluster_condition_value in condition_value)
                 or cluster_condition_value == condition_value
             )
 
